@@ -1,0 +1,1595 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Srimatamvar Singh - Business Apps Developer | Microsoft Dynamics 365, PowerApps, Power BI" />
+<meta name="theme-color" content="#0f0f0f" />
+<title>Srimatamvar Singh - Business Apps Developer</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+/* =========================
+   CSS VARIABLES
+========================= */
+:root {
+  --bg: #0a0a0a;
+  --bg-secondary: #111111;
+  --text: #ffffff;
+  --text-muted: #a0a0a0;
+  --primary: #00d4ff;
+  --secondary: #7b2cbf;
+  --accent: #ff006e;
+  --card: rgba(255,255,255,0.08);
+  --card-hover: rgba(255,255,255,0.12);
+  --nav-bg: rgba(10,10,10,0.85);
+  --transition: all 0.3s ease;
+  --shadow: 0 10px 40px rgba(0,0,0,0.3);
+  --container-width: 1200px;
+}
+
+body.light {
+  --bg: #f8f9fa;
+  --bg-secondary: #ffffff;
+  --text: #1a1a2e;
+  --text-muted: #666;
+  --card: rgba(0,0,0,0.05);
+  --card-hover: rgba(0,0,0,0.1);
+  --nav-bg: rgba(248,249,250,0.9);
+  --shadow: 0 10px 40px rgba(0,0,0,0.1);
+}
+
+/* =========================
+   BASE STYLES
+========================= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Poppins', sans-serif;
+  line-height: 1.6;
+  overflow-x: hidden;
+  transition: background 0.4s ease, color 0.4s ease;
+}
+
+canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+ul {
+  list-style: none;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  font-family: inherit;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* =========================
+   UTILITY CLASSES
+========================= */
+.container {
+  width: 90%;
+  max-width: var(--container-width);
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.section-title {
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.section-subtitle {
+  font-size: 1.1rem;
+  color: var(--text-muted);
+  margin-bottom: 3rem;
+}
+
+/* =========================
+   NAVIGATION
+========================= */
+nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  padding: 1rem 5%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--nav-bg);
+  backdrop-filter: blur(20px);
+  z-index: 1000;
+  transition: var(--transition);
+}
+
+nav.scrolled {
+  padding: 0.8rem 5%;
+  box-shadow: var(--shadow);
+}
+
+.nav-logo {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+.nav-links {
+  display: flex;
+  gap: 2rem;
+  align-items: center;
+}
+
+.nav-links a {
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--text);
+  transition: var(--transition);
+  position: relative;
+}
+
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: -5px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: var(--primary);
+  transition: var(--transition);
+}
+
+.nav-links a:hover::after {
+  width: 100%;
+}
+
+.nav-actions {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+}
+
+.theme-toggle {
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  background: var(--card);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  transition: var(--transition);
+}
+
+.theme-toggle:hover {
+  background: var(--primary);
+  color: var(--bg);
+  transform: rotate(180deg);
+}
+
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+  padding: 5px;
+}
+
+.hamburger span {
+  width: 25px;
+  height: 3px;
+  background: var(--text);
+  border-radius: 3px;
+  transition: var(--transition);
+}
+
+.hamburger.active span:nth-child(1) {
+  transform: rotate(45deg) translate(5px, 5px);
+}
+
+.hamburger.active span:nth-child(2) {
+  opacity: 0;
+}
+
+.hamburger.active span:nth-child(3) {
+  transform: rotate(-45deg) translate(7px, -6px);
+}
+
+/* =========================
+   HERO SECTION
+========================= */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  padding: 120px 5% 80px;
+  position: relative;
+}
+
+.hero-content {
+  max-width: 700px;
+  z-index: 1;
+}
+
+.hero-badge {
+  display: inline-block;
+  padding: 8px 20px;
+  background: var(--card);
+  border-radius: 50px;
+  font-size: 0.9rem;
+  color: var(--primary);
+  margin-bottom: 1.5rem;
+  border: 1px solid rgba(0,212,255,0.2);
+}
+
+.hero h1 {
+  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  font-weight: 800;
+  line-height: 1.1;
+  margin-bottom: 1.5rem;
+}
+
+.hero h1 span {
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.hero p {
+  font-size: 1.2rem;
+  color: var(--text-muted);
+  margin-bottom: 2.5rem;
+  max-width: 500px;
+}
+
+.hero-buttons {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.btn {
+  padding: 14px 32px;
+  border-radius: 50px;
+  font-size: 1rem;
+  font-weight: 600;
+  transition: var(--transition);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  color: white;
+  box-shadow: 0 10px 30px rgba(0,212,255,0.3);
+}
+
+.btn-primary:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 15px 40px rgba(0,212,255,0.4);
+}
+
+.btn-secondary {
+  background: var(--card);
+  color: var(--text);
+  border: 1px solid rgba(255,255,255,0.1);
+}
+
+.btn-secondary:hover {
+  background: var(--card-hover);
+  transform: translateY(-3px);
+}
+
+.scroll-indicator {
+  position: absolute;
+  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  color: var(--text-muted);
+  animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+  0%, 20%, 50%, 80%, 100% { transform: translateX(-50%) translateY(0); }
+  40% { transform: translateX(-50%) translateY(-10px); }
+  60% { transform: translateX(-50%) translateY(-5px); }
+}
+
+/* =========================
+   ABOUT SECTION
+========================= */
+.about {
+  padding: 100px 5%;
+  background: var(--bg-secondary);
+}
+
+.about-content {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.about-text {
+  font-size: 1.1rem;
+  line-height: 1.7;
+  margin-bottom: 3rem;
+  text-align: center;
+}
+
+.experience-timeline {
+  position: relative;
+  padding-left: 2rem;
+}
+
+.experience-timeline::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: var(--primary);
+}
+
+.timeline-item {
+  position: relative;
+  margin-bottom: 2rem;
+  padding-left: 2rem;
+}
+
+.timeline-marker {
+  position: absolute;
+  left: -2rem;
+  top: 0;
+  width: 12px;
+  height: 12px;
+  background: var(--primary);
+  border-radius: 50%;
+  border: 3px solid var(--bg-secondary);
+}
+
+.timeline-content h4 {
+  font-size: 1.2rem;
+  margin-bottom: 0.3rem;
+  color: var(--primary);
+}
+
+.timeline-date {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  margin-bottom: 0.8rem;
+}
+
+.timeline-content p {
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+
+/* =========================
+   SKILLS SECTION
+========================= */
+.skills {
+  padding: 100px 5%;
+}
+
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+}
+
+.skill-item {
+  background: var(--card);
+  padding: 1.5rem;
+  border-radius: 16px;
+}
+
+.skill-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.skill-name {
+  font-weight: 600;
+  font-size: 1.1rem;
+}
+
+.skill-percentage {
+  color: var(--primary);
+  font-weight: 700;
+}
+
+.skill-bar {
+  height: 10px;
+  background: rgba(255,255,255,0.1);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.skill-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--primary), var(--secondary));
+  border-radius: 10px;
+  width: 0;
+  transition: width 1.5s ease;
+}
+
+/* =========================
+   PROJECTS SECTION
+========================= */
+.projects {
+  padding: 100px 5%;
+  background: var(--bg-secondary);
+}
+
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 2rem;
+}
+
+.project-card {
+  background: var(--card);
+  border-radius: 20px;
+  overflow: hidden;
+  transition: var(--transition);
+}
+
+.project-card:hover {
+  transform: translateY(-10px);
+  box-shadow: var(--shadow);
+}
+
+.project-image {
+  height: 200px;
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.project-image i {
+  font-size: 4rem;
+  color: white;
+  opacity: 0.8;
+}
+
+.project-content {
+  padding: 1.5rem;
+}
+
+.project-content h3 {
+  font-size: 1.3rem;
+  margin-bottom: 0.8rem;
+}
+
+.project-content p {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  margin-bottom: 1rem;
+}
+
+.project-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.project-tag {
+  padding: 4px 12px;
+  background: rgba(0,212,255,0.1);
+  color: var(--primary);
+  border-radius: 20px;
+  font-size: 0.8rem;
+}
+
+.project-links {
+  display: flex;
+  gap: 1rem;
+}
+
+.project-link {
+  font-size: 1.2rem;
+  color: var(--text-muted);
+  transition: var(--transition);
+}
+
+.project-link:hover {
+  color: var(--primary);
+}
+
+/* =========================
+   CONTACT SECTION
+========================= */
+.contact {
+  padding: 100px 5%;
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 3rem;
+}
+
+.contact-info h3 {
+  font-size: 1.8rem;
+  margin-bottom: 1rem;
+}
+
+.contact-info p {
+  color: var(--text-muted);
+  margin-bottom: 2rem;
+}
+
+.contact-details {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.contact-item {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.contact-item i {
+  width: 50px;
+  height: 50px;
+  background: var(--card);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.3rem;
+  color: var(--primary);
+}
+
+.contact-item span {
+  font-weight: 500;
+}
+
+.contact-form {
+  background: var(--card);
+  padding: 2rem;
+  border-radius: 20px;
+}
+
+.form-group {
+  margin-bottom: 1.5rem;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-weight: 500;
+}
+
+.form-group input,
+.form-group textarea {
+  width: 100%;
+  padding: 14px 18px;
+  background: var(--bg);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 10px;
+  color: var(--text);
+  font-size: 1rem;
+  font-family: inherit;
+  transition: var(--transition);
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 20px rgba(0,212,255,0.2);
+}
+
+.form-group textarea {
+  resize: vertical;
+  min-height: 120px;
+}
+
+/* =========================
+   FOOTER
+========================= */
+footer {
+  padding: 3rem 5%;
+  background: var(--bg-secondary);
+  border-top: 1px solid rgba(255,255,255,0.05);
+}
+
+.footer-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+}
+
+.footer-logo {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+.footer-links {
+  display: flex;
+  gap: 2rem;
+}
+
+.footer-links a {
+  color: var(--text-muted);
+  transition: var(--transition);
+}
+
+.footer-links a:hover {
+  color: var(--primary);
+}
+
+.social-links {
+  display: flex;
+  gap: 1rem;
+}
+
+.social-links a {
+  width: 40px;
+  height: 40px;
+  background: var(--card);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: var(--transition);
+}
+
+.social-links a:hover {
+  background: var(--primary);
+  color: var(--bg);
+  transform: translateY(-3px);
+}
+
+.footer-bottom {
+  text-align: center;
+  padding-top: 2rem;
+  margin-top: 2rem;
+  border-top: 1px solid rgba(255,255,255,0.05);
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+/* =========================
+   RESPONSIVE STYLES
+========================= */
+@media (max-width: 1024px) {
+  .hero {
+    padding: 100px 5% 60px;
+  }
+  
+  .section-title {
+    font-size: 2rem;
+  }
+}
+
+@media (max-width: 768px) {
+  nav {
+    padding: 1rem 5%;
+  }
+  
+  .hamburger {
+    display: flex;
+  }
+  
+  .nav-links {
+    position: fixed;
+    top: 0;
+    right: -100%;
+    width: 80%;
+    max-width: 350px;
+    height: 100vh;
+    background: var(--bg-secondary);
+    flex-direction: column;
+    justify-content: center;
+    gap: 2rem;
+    transition: var(--transition);
+    box-shadow: -10px 0 40px rgba(0,0,0,0.5);
+  }
+  
+  .nav-links.active {
+    right: 0;
+  }
+  
+  .nav-links a {
+    font-size: 1.2rem;
+  }
+  
+  .hero {
+    padding: 100px 5% 60px;
+    text-align: center;
+  }
+  
+  .hero-content {
+    max-width: 100%;
+  }
+  
+  .hero p {
+    max-width: 100%;
+  }
+  
+  .hero-buttons {
+    justify-content: center;
+  }
+  
+  .section-title {
+    font-size: 1.8rem;
+  }
+  
+  .about-grid,
+  .skills-grid,
+  .projects-grid,
+  .contact-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .footer-content {
+    flex-direction: column;
+    text-align: center;
+  }
+  
+  .footer-links {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .btn {
+    padding: 12px 24px;
+    font-size: 0.9rem;
+  }
+  
+  .hero h1 {
+    font-size: 2rem;
+  }
+  
+  .section-title {
+    font-size: 1.5rem;
+  }
+  
+  .about-card,
+  .skill-item,
+  .project-card,
+  .contact-form {
+    padding: 1.2rem;
+  }
+  
+  .contact-item i {
+    width: 40px;
+    height: 40px;
+    font-size: 1rem;
+  }
+}
+
+/* =========================
+   ANIMATIONS
+========================= */
+.fade-in {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.fade-in.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.testimonials-section {
+  padding: 120px 8%;
+  position: relative;
+}
+
+.section-title {
+  font-size: 42px;
+  margin-bottom: 60px;
+  text-align: center;
+}
+
+.testimonials-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 30px;
+}
+
+.testimonial-card {
+  backdrop-filter: blur(20px);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 20px;
+  padding: 35px;
+  transition: 0.4s ease;
+}
+
+.testimonial-card:hover {
+  transform: translateY(-10px);
+  border-color: rgba(0, 255, 200, 0.4);
+}
+
+.testimonial-text {
+  font-size: 16px;
+  line-height: 1.7;
+  opacity: 0.9;
+  margin-bottom: 25px;
+}
+
+.testimonial-author h4 {
+  margin: 0;
+  font-size: 16px;
+}
+
+.testimonial-author span {
+  font-size: 14px;
+  opacity: 0.6;
+}
+
+/* =========================
+   MAGNETIC HOVER EFFECT
+========================= */
+.magnetic {
+  transition: transform 0.3s ease;
+  cursor: pointer;
+  display: inline-flex;
+}
+
+.magnetic:hover {
+  transform: scale(1.05);
+}
+
+/* =========================
+   ANIMATED UNDERLINE ON HOVER
+========================= */
+.hover-underline {
+  position: relative;
+  display: inline-block;
+}
+
+.hover-underline::after {
+  content: '';
+  position: absolute;
+  width: 0;
+  height: 2px;
+  bottom: -2px;
+  left: 0;
+  background: linear-gradient(90deg, var(--primary), var(--accent));
+  transition: width 0.3s ease;
+}
+
+.hover-underline:hover::after {
+  width: 100%;
+}
+
+/* Contact item hover effects */
+.contact-item {
+  transition: all 0.3s ease;
+}
+
+.contact-item:hover i {
+  background: var(--primary);
+  color: var(--bg);
+  transform: scale(1.1);
+}
+
+.contact-item a {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  width: 100%;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- 3D Canvas -->
+<canvas id="canvas"></canvas>
+
+<!-- Navigation -->
+<nav id="navbar">
+  <a href="#home" class="nav-logo">Srimatamvar Singh</a>
+
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#testimonials">Testimonials</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  
+  <div class="nav-actions">
+    <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle theme">
+      <i class="fas fa-moon"></i>
+    </button>
+    <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+  </div>
+</nav>
+
+<!-- Hero Section -->
+<section class="hero" id="home">
+  <div class="hero-content">
+    <span class="hero-badge">Business Apps Developer</span>
+    <h1>Hi, I'm <span>Srimatamvar Singh</span></h1>
+    <p>Building data-driven solutions using Microsoft Dataverse, PowerApps, Power Automate, and Dynamics 365. Skilled in web development with C#, Power BI, and SQL.</p>
+    <div class="hero-buttons">
+      <a href="#projects" class="btn btn-primary">
+        <i class="fas fa-eye"></i> View Work
+      </a>
+      <a href="#contact" class="btn btn-secondary">
+        <i class="fas fa-envelope"></i> Contact Me
+      </a>
+    </div>
+  </div>
+  <div class="scroll-indicator">
+    <span>Scroll</span>
+    <i class="fas fa-chevron-down"></i>
+  </div>
+</section>
+
+<!-- About Section -->
+<section class="about" id="about">
+  <div class="container">
+    <h2 class="section-title fade-in">About Me</h2>
+    <p class="section-subtitle fade-in">Business Apps Developer with expertise in Microsoft Dynamics 365</p>
+
+    <div class="about-content">
+      <p class="about-text fade-in">
+        Business Apps Developer with 1.5+ years of experience building data-driven solutions using Microsoft Dataverse, PowerApps, Canvas and Model-Driven Apps, Power Automate, and Power Pages. Skilled in customizing Dynamics CRM through ribbons, workflows, and plugins, developing web applications with C#, and creating Power BI dashboards. Proficient in SQL for data analysis and experienced with CI/CD and version control using Azure DevOps.
+      </p>
+
+      <div class="experience-timeline">
+        <div class="timeline-item fade-in">
+          <div class="timeline-marker"></div>
+          <div class="timeline-content">
+            <h4>Business Apps Developer</h4>
+            <span class="timeline-date">08/2024 – Present</span>
+            <p>VNB Consulting Services - Built Canvas Apps and Model-Driven Apps, streamlining user workflows and increasing adoption by 100%. Customized Dynamics CRM (ribbons, workflows, plugins) to optimize data management and performance. Developed custom solutions using C#, JavaScript, and SQL, enhancing system performance by 30%. Automated business workflows with Power Automate and Power Apps, cutting manual efforts by 100%.</p>
+          </div>
+        </div>
+        <div class="timeline-item fade-in">
+          <div class="timeline-marker"></div>
+          <div class="timeline-content">
+            <h4>Web Development Intern</h4>
+            <span class="timeline-date">08/2023 – 09/2023</span>
+            <p>Suvidha Foundation - Developed and launched responsive web applications using HTML, CSS, JavaScript, Bootstrap, and ReactJS; enhanced user experience and reduced page load time by 40%, resulting in a 25% increase in user retention. Optimized website performance, reducing page load times by 30%. Utilized Google Analytics to analyze user behavior and improve engagement (15% increase in session duration).</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Skills Section -->
+<section class="skills" id="skills">
+  <div class="container">
+    <h2 class="section-title fade-in">My Skills</h2>
+    <p class="section-subtitle fade-in">Technologies I work with</p>
+    
+    <div class="skills-grid">
+      <div class="skill-item fade-in">
+        <div class="skill-header">
+          <span class="skill-name">Microsoft Power Platform</span>
+          <span class="skill-percentage">95%</span>
+        </div>
+        <div class="skill-bar">
+          <div class="skill-fill" data-width="95"></div>
+        </div>
+      </div>
+      
+      <div class="skill-item fade-in">
+        <div class="skill-header">
+          <span class="skill-name">Microsoft Dynamics CRM</span>
+          <span class="skill-percentage">90%</span>
+        </div>
+        <div class="skill-bar">
+          <div class="skill-fill" data-width="90"></div>
+        </div>
+      </div>
+      
+      <div class="skill-item fade-in">
+        <div class="skill-header">
+          <span class="skill-name">C# / JavaScript</span>
+          <span class="skill-percentage">85%</span>
+        </div>
+        <div class="skill-bar">
+          <div class="skill-fill" data-width="85"></div>
+        </div>
+      </div>
+      
+      <div class="skill-item fade-in">
+        <div class="skill-header">
+          <span class="skill-name">SQL / T-SQL</span>
+          <span class="skill-percentage">90%</span>
+        </div>
+        <div class="skill-bar">
+          <div class="skill-fill" data-width="90"></div>
+        </div>
+      </div>
+      
+      <div class="skill-item fade-in">
+        <div class="skill-header">
+          <span class="skill-name">Power BI</span>
+          <span class="skill-percentage">85%</span>
+        </div>
+        <div class="skill-bar">
+          <div class="skill-fill" data-width="85"></div>
+        </div>
+      </div>
+      
+      <div class="skill-item fade-in">
+        <div class="skill-header">
+          <span class="skill-name">React / Next.js</span>
+          <span class="skill-percentage">80%</span>
+        </div>
+        <div class="skill-bar">
+          <div class="skill-fill" data-width="80"></div>
+        </div>
+      </div>
+      
+      <div class="skill-item fade-in">
+        <div class="skill-header">
+          <span class="skill-name">Azure DevOps</span>
+          <span class="skill-percentage">75%</span>
+        </div>
+        <div class="skill-bar">
+          <div class="skill-fill" data-width="75"></div>
+        </div>
+      </div>
+      
+      <div class="skill-item fade-in">
+        <div class="skill-header">
+          <span class="skill-name">Web Development (HTML/CSS/JS)</span>
+          <span class="skill-percentage">90%</span>
+        </div>
+        <div class="skill-bar">
+          <div class="skill-fill" data-width="90"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Projects Section -->
+<section class="projects" id="projects">
+  <div class="container">
+    <h2 class="section-title fade-in">My Projects</h2>
+    <p class="section-subtitle fade-in">Recent work and experiments</p>
+    
+    <div class="projects-grid">
+      <div class="project-card fade-in">
+        <div class="project-image">
+          <i class="fas fa-cogs"></i>
+        </div>
+        <div class="project-content">
+          <h3>Johnson Health Tech - Dynamics 365 Migration</h3>
+          <p>Led the end-to-end migration of Microsoft Dynamics CRM from on-premises to Dynamics 365, managing planning, execution, testing, and deployment. Redesigned legacy web applications as Canvas Apps using PowerApps.</p>
+          <div class="project-tags">
+            <span class="project-tag">Dynamics 365</span>
+            <span class="project-tag">PowerApps</span>
+            <span class="project-tag">C#</span>
+            <span class="project-tag">Azure</span>
+          </div>
+          <div class="project-links">
+            <a href="#" class="project-link" aria-label="View project"><i class="fas fa-external-link-alt"></i></a>
+            <a href="#" class="project-link" aria-label="View code"><i class="fab fa-github"></i></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="project-card fade-in">
+        <div class="project-image">
+          <i class="fas fa-clipboard-check"></i>
+        </div>
+        <div class="project-content">
+          <h3>PDI - Pre-Delivery Inspection System</h3>
+          <p>Streamlined daily Pre-Delivery Inspection workflows using Power Apps Canvas app with SharePoint. Generated 4,000+ inspection reports monthly, automated summary reports and escalations via Power Automate.</p>
+          <div class="project-tags">
+            <span class="project-tag">Power Apps</span>
+            <span class="project-tag">Power Automate</span>
+            <span class="project-tag">SharePoint</span>
+          </div>
+          <div class="project-links">
+            <a href="#" class="project-link" aria-label="View project"><i class="fas fa-external-link-alt"></i></a>
+            <a href="#" class="project-link" aria-label="View code"><i class="fab fa-github"></i></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="project-card fade-in">
+        <div class="project-image">
+          <i class="fas fa-book"></i>
+        </div>
+        <div class="project-content">
+          <h3>Book Banter - AI-Powered PDF Chat</h3>
+          <p>Developed a SaaS web app with AI chat interface for PDF queries using GPT-3.5 Turbo. Achieved 30% reduction in query resolution time, utilized Next.js, TypeScript, and Pinecone for scalability.</p>
+          <div class="project-tags">
+            <span class="project-tag">Next.js</span>
+            <span class="project-tag">TypeScript</span>
+            <span class="project-tag">AI/ML</span>
+            <span class="project-tag">Pinecone</span>
+          </div>
+          <div class="project-links">
+            <a href="#" class="project-link" aria-label="View project"><i class="fas fa-external-link-alt"></i></a>
+            <a href="#" class="project-link" aria-label="View code"><i class="fab fa-github"></i></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="project-card fade-in">
+        <div class="project-image">
+          <i class="fas fa-chart-bar"></i>
+        </div>
+        <div class="project-content">
+          <h3>Enterprise Analytics Dashboard</h3>
+          <p>Built a comprehensive Power BI dashboard for real-time business intelligence. Integrated with multiple data sources, providing actionable insights and reducing reporting time by 60%.</p>
+          <div class="project-tags">
+            <span class="project-tag">Power BI</span>
+            <span class="project-tag">SQL</span>
+            <span class="project-tag">Azure</span>
+          </div>
+          <div class="project-links">
+            <a href="#" class="project-link" aria-label="View project"><i class="fas fa-external-link-alt"></i></a>
+            <a href="#" class="project-link" aria-label="View code"><i class="fab fa-github"></i></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="project-card fade-in">
+        <div class="project-image">
+          <i class="fas fa-shopping-cart"></i>
+        </div>
+        <div class="project-content">
+          <h3>E-Commerce Integration Platform</h3>
+          <p>Developed integrations between Dynamics 365 and SAP ERP using C# web services and Azure Logic Apps. Enabled real-time synchronization of financial and operational data across systems.</p>
+          <div class="project-tags">
+            <span class="project-tag">C#</span>
+            <span class="project-tag">Azure Logic Apps</span>
+            <span class="project-tag">SAP</span>
+          </div>
+          <div class="project-links">
+            <a href="#" class="project-link" aria-label="View project"><i class="fas fa-external-link-alt"></i></a>
+            <a href="#" class="project-link" aria-label="View code"><i class="fab fa-github"></i></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="project-card fade-in">
+        <div class="project-image">
+          <i class="fas fa-mobile-alt"></i>
+        </div>
+        <div class="project-content">
+          <h3>Mobile Field Service App</h3>
+          <p>Created a mobile-first Canvas App for field technicians using Power Apps. Integrated with Dynamics 365 Field Service for real-time scheduling, work order management, and inventory tracking.</p>
+          <div class="project-tags">
+            <span class="project-tag">Power Apps</span>
+            <span class="project-tag">Dynamics 365</span>
+            <span class="project-tag">Mobile</span>
+          </div>
+          <div class="project-links">
+            <a href="#" class="project-link" aria-label="View project"><i class="fas fa-external-link-alt"></i></a>
+            <a href="#" class="project-link" aria-label="View code"><i class="fab fa-github"></i></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<!--Testimonial-->
+
+<section class="testimonials-section" id="testimonials">
+  <div class="container">
+    <h2 class="section-title">What Clients Say</h2>
+
+    <div class="testimonials-grid">
+
+      <div class="testimonial-card">
+        <p class="testimonial-text">
+          “Srimatamvar played a critical role in our Dynamics 365 migration.
+          His understanding of CRM architecture and integrations with SAP
+          significantly improved our operational efficiency.”
+        </p>
+        <div class="testimonial-author">
+          <div>
+            <h4>Enterprise Delivery Lead</h4>
+            <span>Johnson Health Tech</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial-card">
+        <p class="testimonial-text">
+          “The Power Apps solution streamlined inspection workflows across
+          250+ units. Automation reduced manual reporting time by nearly 70%.
+          Extremely reliable and detail-oriented developer.”
+        </p>
+        <div class="testimonial-author">
+          <div>
+            <h4>Operations Manager</h4>
+            <span>PDI Implementation</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial-card">
+        <p class="testimonial-text">
+          “Strong problem-solving skills and deep expertise in Power Platform.
+          His DevOps discipline and deployment strategy ensured smooth
+          UAT and production releases.”
+        </p>
+        <div class="testimonial-author">
+          <div>
+            <h4>Technical Architect</h4>
+            <span>VNB Consulting Services</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- Contact Section -->
+<section class="contact" id="contact">
+  <div class="container">
+    <h2 class="section-title fade-in">Get In Touch</h2>
+    <p class="section-subtitle fade-in">Let's work together</p>
+    
+    <div class="contact-grid">
+      <div class="contact-info fade-in">
+        <h3>Let's Talk</h3>
+        <p>Feel free to reach out if you have any questions or want to collaborate on a project.</p>
+        
+        <div class="contact-details">
+          <a href="mailto:srimatamvar22@gmail.com" class="contact-item magnetic">
+            <i class="fas fa-envelope"></i>
+            <span class="hover-underline">srimatamvar22@gmail.com</span>
+          </a>
+          <a href="tel:+91-8986421326" class="contact-item magnetic">
+            <i class="fas fa-phone"></i>
+            <span class="hover-underline">+91-8986421326</span>
+          </a>
+          <div class="contact-item magnetic">
+            <i class="fas fa-map-marker-alt"></i>
+            <span class="hover-underline">Bangalore, India</span>
+          </div>
+        </div>
+      </div>
+      
+      <form class="contact-form fade-in" onsubmit="handleSubmit(event)">
+        <div class="form-group">
+          <label for="name">Name</label>
+          <input type="text" id="name" name="name" placeholder="Your name" required>
+        </div>
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" placeholder="your@email.com" required>
+        </div>
+        <div class="form-group">
+          <label for="message">Message</label>
+          <textarea id="message" name="message" placeholder="Your message..." required></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary">
+          <i class="fas fa-paper-plane"></i> Send Message
+        </button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="container">
+    <div class="footer-content">
+      <div class="footer-logo">Portfolio</div>
+      <div class="footer-links">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+      </div>
+<div class="social-links">
+  <a href="https://github.com/Srimatamvar" target="_blank" aria-label="GitHub">
+    <i class="fab fa-github"></i>
+  </a>
+
+  <a href="https://www.linkedin.com/in/srimatamvar-singh-477574279" target="_blank" aria-label="LinkedIn">
+    <i class="fab fa-linkedin"></i>
+  </a>
+
+  <a href="https://leetcode.com/u/Srimatamvar/" target="_blank" aria-label="LeetCode">
+    <i class="fas fa-code"></i>
+  </a>
+</div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; Srimatamvar. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+
+<!-- Scripts -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128/examples/js/loaders/GLTFLoader.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+<script>
+/* =========================
+   THEME TOGGLE
+========================= */
+function toggleTheme() {
+  document.body.classList.toggle('light');
+  const icon = document.querySelector('.theme-toggle i');
+  if (document.body.classList.contains('light')) {
+    icon.classList.remove('fa-moon');
+    icon.classList.add('fa-sun');
+  } else {
+    icon.classList.remove('fa-sun');
+    icon.classList.add('fa-moon');
+  }
+}
+
+/* =========================
+   MOBILE MENU
+========================= */
+function toggleMenu() {
+  const hamburger = document.getElementById('hamburger');
+  const navLinks = document.getElementById('navLinks');
+  hamburger.classList.toggle('active');
+  navLinks.classList.toggle('active');
+}
+
+// Close menu when clicking a link
+document.querySelectorAll('.nav-links a').forEach(link => {
+  link.addEventListener('click', () => {
+    document.getElementById('hamburger').classList.remove('active');
+    document.getElementById('navLinks').classList.remove('active');
+  });
+});
+
+// Navbar scroll effect
+window.addEventListener('scroll', () => {
+  const navbar = document.getElementById('navbar');
+  if (window.scrollY > 50) {
+    navbar.classList.add('scrolled');
+  } else {
+    navbar.classList.remove('scrolled');
+  }
+});
+
+/* =========================
+   THREE JS SCENE
+========================= */
+const canvas = document.getElementById('canvas');
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+const renderer = new THREE.WebGLRenderer({ canvas: canvas, alpha: true, antialias: true });
+renderer.setSize(window.innerWidth, window.innerHeight);
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+
+// Lighting
+const ambientLight = new THREE.AmbientLight(0xffffff, 0.5);
+scene.add(ambientLight);
+
+const directionalLight = new THREE.DirectionalLight(0x00d4ff, 1);
+directionalLight.position.set(5, 5, 5);
+scene.add(directionalLight);
+
+const pointLight = new THREE.PointLight(0xff006e, 0.8);
+pointLight.position.set(-5, -5, 5);
+scene.add(pointLight);
+
+camera.position.z = 3;
+
+// Create particles
+const particlesGeometry = new THREE.BufferGeometry();
+const particlesCount = 1000;
+const posArray = new Float32Array(particlesCount * 3);
+
+for (let i = 0; i < particlesCount * 3; i++) {
+  posArray[i] = (Math.random() - 0.5) * 10;
+}
+
+particlesGeometry.setAttribute('position', new THREE.BufferAttribute(posArray, 3));
+
+const particlesMaterial = new THREE.PointsMaterial({
+  size: 0.02,
+  color: 0x00d4ff,
+  transparent: true,
+  opacity: 0.8,
+});
+
+const particlesMesh = new THREE.Points(particlesGeometry, particlesMaterial);
+scene.add(particlesMesh);
+
+// Load 3D Model
+let model;
+const loader = new THREE.GLTFLoader();
+loader.load(
+  "https://threejs.org/examples/models/gltf/DamagedHelmet/glTF/DamagedHelmet.gltf",
+  function(gltf) {
+    model = gltf.scene;
+    model.scale.set(1.5, 1.5, 1.5);
+    model.position.y = -0.5;
+    scene.add(model);
+  },
+  undefined,
+  function(error) {
+    console.log('Model loading error:', error);
+  }
+);
+
+// Mouse interaction
+let mouseX = 0;
+let mouseY = 0;
+let targetX = 0;
+let targetY = 0;
+
+const windowHalfX = window.innerWidth / 2;
+const windowHalfY = window.innerHeight / 2;
+
+document.addEventListener('mousemove', (event) => {
+  mouseX = (event.clientX - windowHalfX);
+  mouseY = (event.clientY - windowHalfY);
+});
+
+// Animation
+const clock = new THREE.Clock();
+
+function animate() {
+  const elapsedTime = clock.getElapsedTime();
+  
+  targetX = mouseX * 0.001;
+  targetY = mouseY * 0.001;
+  
+  // Rotate particles
+  particlesMesh.rotation.y = elapsedTime * 0.05;
+  particlesMesh.rotation.x = elapsedTime * 0.02;
+  
+  // Animate model
+  if (model) {
+    model.rotation.y += 0.005;
+    model.rotation.y += 0.05 * (targetX - model.rotation.y);
+    model.rotation.x += 0.05 * (targetY - model.rotation.x);
+  }
+  
+  renderer.render(scene, camera);
+  requestAnimationFrame(animate);
+}
+
+animate();
+
+// Handle resize
+window.addEventListener('resize', () => {
+  camera.aspect = window.innerWidth / window.innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(window.innerWidth, window.innerHeight);
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+});
+
+/* =========================
+   GSAP ANIMATIONS
+========================= */
+gsap.registerPlugin(ScrollTrigger);
+
+// Fade in animations
+const fadeElements = document.querySelectorAll('.fade-in');
+fadeElements.forEach((el, index) => {
+  gsap.to(el, {
+    opacity: 1,
+    y: 0,
+    duration: 0.8,
+    ease: 'power3.out',
+    scrollTrigger: {
+      trigger: el,
+      start: 'top 85%',
+      toggleActions: 'play none none reverse'
+    },
+    delay: index * 0.1
+  });
+});
+
+// Skill bars animation
+document.querySelectorAll('.skill-fill').forEach(bar => {
+  const width = bar.getAttribute('data-width');
+  gsap.to(bar, {
+    width: width + '%',
+    duration: 1.5,
+    ease: 'power3.out',
+    scrollTrigger: {
+      trigger: bar,
+      start: 'top 85%',
+      toggleActions: 'play none none reverse'
+    }
+  });
+});
+
+// Camera movement on scroll
+gsap.to(camera.position, {
+  z: 4,
+  scrollTrigger: {
+    trigger: '.skills',
+    start: 'top center',
+    end: 'bottom center',
+    scrub: 1
+  }
+});
+
+/* =========================
+   FORM HANDLING
+========================= */
+function handleSubmit(event) {
+  event.preventDefault();
+  const btn = event.target.querySelector('button');
+  const originalText = btn.innerHTML;
+  
+  btn.innerHTML = '<i class="fas fa-check"></i> Sent!';
+  btn.style.background = 'linear-gradient(135deg, #00ff88, #00d4ff)';
+  
+  setTimeout(() => {
+    btn.innerHTML = originalText;
+    btn.style.background = '';
+    event.target.reset();
+  }, 3000);
+}
+</script>
+
+</body>
+</html>
